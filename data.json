@@ -1,0 +1,186 @@
+{
+ "generated_at": "2026-12-08 04:09:12",
+ "quote_source": "qt.gtimg.cn",
+ "quote_count": 2,
+ "groups": [
+  {
+   "id": "kimi",
+   "name": "Kimi 模拟盘",
+   "short": "Kimi",
+   "tagline": "A60 + B10 + C30 · 虚拟本金 100 万",
+   "schedule": "GitHub Actions · 每个工作日 18:20",
+   "available": true,
+   "account": "Kimi 模拟盘 · A60+B10+C30",
+   "created_at": "2026-12-08T02:28:53",
+   "last_run": "20261207",
+   "n_trades": 2,
+   "realized_pnl": 0.0,
+   "closed_trades": 0,
+   "win_rate": null,
+   "slices": [
+    {
+     "tag": "A",
+     "label": "可埋伏 · 主力",
+     "init_cash": 600000.0,
+     "max_positions": 8,
+     "hold_limit": 12,
+     "cash": 600000.0,
+     "positions": []
+    },
+    {
+     "tag": "B",
+     "label": "观察池增强",
+     "init_cash": 100000.0,
+     "max_positions": 5,
+     "hold_limit": 10,
+     "cash": 80868.893,
+     "positions": [
+      {
+       "code": "603151.SH",
+       "name": "邦基科技",
+       "sector": "农林牧渔",
+       "qty": 1100,
+       "entry_price": 17.387,
+       "entry_date": "20261207",
+       "held": 0,
+       "tp_line": 19.126,
+       "sl_line": 16.17,
+       "snap_price": 19.76,
+       "snap_change_pct": 9.05,
+       "snap_time": "2026-12-07 16:14:45"
+      }
+     ]
+    },
+    {
+     "tag": "C",
+     "label": "D池回踩",
+     "init_cash": 300000.0,
+     "max_positions": 3,
+     "hold_limit": 15,
+     "cash": 227265.17683900002,
+     "positions": [
+      {
+       "code": "603799.SH",
+       "name": "华友钴业",
+       "sector": "watchlist",
+       "qty": 2200,
+       "entry_price": 33.053,
+       "entry_date": "20261207",
+       "held": 0,
+       "tp_line": null,
+       "sl_line": 30.078,
+       "snap_price": 32.29,
+       "snap_change_pct": -1.85,
+       "snap_time": "2026-12-07 16:14:51"
+      }
+     ]
+    }
+   ],
+   "equity_history": [
+    {
+     "date": "20261204",
+     "equity": 1000000.0
+    },
+    {
+     "date": "20261207",
+     "equity": 1000900.0
+    }
+   ]
+  },
+  {
+   "id": "mavis",
+   "name": "Mavis 模拟盘",
+   "short": "Mavis 云端",
+   "tagline": "A / B / C / D 四子账户 · 虚拟本金 400 万",
+   "schedule": "cd-screen 完成后跟跑 · 18:35 兜底",
+   "available": true,
+   "account": "Mavis 模拟盘 · A/B/C/D 四子账户",
+   "created_at": "2026-12-07T20:00:14",
+   "last_run": "20261208",
+   "n_trades": 0,
+   "realized_pnl": 0.0,
+   "closed_trades": 0,
+   "win_rate": null,
+   "slices": [
+    {
+     "tag": "A",
+     "label": "A·稳健中线",
+     "init_cash": 1000000.0,
+     "max_positions": 3,
+     "hold_limit": 10,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "B",
+     "label": "B·进攻超短",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 2,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "C",
+     "label": "C·缩量超短",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 2,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "D",
+     "label": "D·C末D初结合(实验)",
+     "init_cash": 1000000.0,
+     "max_positions": 3,
+     "hold_limit": 10,
+     "cash": 1000000.0,
+     "positions": []
+    }
+   ],
+   "equity_history": [
+    {
+     "date": "20261208",
+     "equity": 4000000.0
+    }
+   ]
+  },
+  {
+   "id": "mavis-local",
+   "name": "Mavis 模拟盘（Local）",
+   "short": "Mavis Local",
+   "tagline": "bury / allpool 双子账户 · 虚拟本金 200 万",
+   "schedule": "cd-screen 完成后跟跑 · 18:45 兜底",
+   "available": true,
+   "account": "Mavis 模拟盘（Local）· bury / allpool",
+   "created_at": "2026-12-08T03:50:00",
+   "last_run": "",
+   "n_trades": 0,
+   "realized_pnl": 0.0,
+   "closed_trades": 0,
+   "win_rate": null,
+   "slices": [
+    {
+     "tag": "bury",
+     "label": "主策略 · 可埋伏",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 12,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "allpool",
+     "label": "全池 · 四池",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 12,
+     "cash": 1000000.0,
+     "positions": []
+    }
+   ],
+   "equity_history": []
+  }
+ ]
+}
