@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 22:34:28",
+ "generated_at": "2026-12-08 22:34:48",
  "quote_source": "qt.gtimg.cn",
  "quote_count": 2,
  "groups": [
@@ -155,7 +155,7 @@
    "available": true,
    "account": "Mavis 模拟盘（Local）· bury / allpool",
    "created_at": "2026-12-08T03:50:00",
-   "last_run": "",
+   "last_run": "20261208",
    "n_trades": 0,
    "realized_pnl": 0.0,
    "closed_trades": 0,
@@ -180,7 +180,12 @@
      "positions": []
     }
    ],
-   "equity_history": []
+   "equity_history": [
+    {
+     "date": "20261208",
+     "equity": 2000000.0
+    }
+   ]
   }
  ]
 }
