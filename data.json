@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09 02:53:15",
+ "generated_at": "2026-12-09 03:16:05",
  "quote_source": "qt.gtimg.cn",
  "quote_count": 1,
  "groups": [
@@ -141,9 +141,72 @@
    "short": "Kimi 焚诀影子",
    "tagline": "A / B / C · 同信号同入场，仅15分钟止损确认",
    "schedule": "cd-screen 成功后跟跑 · 18:55 兜底",
-   "available": false,
-   "slices": [],
-   "equity_history": []
+   "available": true,
+   "account": "Kimi 焚诀影子交易员 · V0",
+   "created_at": "2026-12-08T02:28:53",
+   "last_run": "20261208",
+   "n_trades": 2,
+   "realized_pnl": 2583.26,
+   "closed_trades": 1,
+   "win_rate": 1.0,
+   "slices": [
+    {
+     "tag": "A",
+     "label": "可埋伏 · 焚诀影子",
+     "init_cash": 600000.0,
+     "max_positions": 8,
+     "hold_limit": 12,
+     "cash": 600000.0,
+     "positions": []
+    },
+    {
+     "tag": "B",
+     "label": "观察池 · 焚诀影子",
+     "init_cash": 100000.0,
+     "max_positions": 5,
+     "hold_limit": 10,
+     "cash": 102577.85206024999,
+     "positions": []
+    },
+    {
+     "tag": "C",
+     "label": "D池回踩 · 焚诀影子",
+     "init_cash": 300000.0,
+     "max_positions": 3,
+     "hold_limit": 15,
+     "cash": 227265.17683900002,
+     "positions": [
+      {
+       "code": "603799.SH",
+       "name": "华友钴业",
+       "sector": "watchlist",
+       "qty": 2200,
+       "entry_price": 33.053,
+       "entry_date": "20261207",
+       "held": 1,
+       "tp_line": null,
+       "sl_line": 30.078,
+       "snap_price": 33.49,
+       "snap_change_pct": 3.72,
+       "snap_time": "2026-12-08 16:14:59"
+      }
+     ]
+    }
+   ],
+   "equity_history": [
+    {
+     "date": "20261204",
+     "equity": 1000000.0
+    },
+    {
+     "date": "20261207",
+     "equity": 1000900.0
+    },
+    {
+     "date": "20261208",
+     "equity": 1003500.0
+    }
+   ]
   },
   {
    "id": "mavis-fenjue",
@@ -151,9 +214,58 @@
    "short": "Mavis 焚诀影子",
    "tagline": "A / B / C / D · 同信号同入场，仅15分钟止损确认",
    "schedule": "cd-screen 成功后跟跑 · 18:55 兜底",
-   "available": false,
-   "slices": [],
-   "equity_history": []
+   "available": true,
+   "account": "Mavis 焚诀影子交易员 · V0",
+   "created_at": "2026-12-07T20:00:14",
+   "last_run": "20261208",
+   "n_trades": 0,
+   "realized_pnl": 0.0,
+   "closed_trades": 0,
+   "win_rate": null,
+   "slices": [
+    {
+     "tag": "A",
+     "label": "A·稳健中线",
+     "init_cash": 1000000.0,
+     "max_positions": 3,
+     "hold_limit": 10,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "B",
+     "label": "B·进攻超短",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 2,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "C",
+     "label": "C·缩量超短",
+     "init_cash": 1000000.0,
+     "max_positions": 5,
+     "hold_limit": 2,
+     "cash": 1000000.0,
+     "positions": []
+    },
+    {
+     "tag": "D",
+     "label": "D·C末D初结合(实验)",
+     "init_cash": 1000000.0,
+     "max_positions": 3,
+     "hold_limit": 10,
+     "cash": 1000000.0,
+     "positions": []
+    }
+   ],
+   "equity_history": [
+    {
+     "date": "20261208",
+     "equity": 4000000.0
+    }
+   ]
   },
   {
    "id": "mavis-local",
@@ -857,14 +969,26 @@
     {
      "id": "shadow-kimi-a",
      "name": "Kimi 焚诀 · A",
-     "short": "Kimi 焚诀 · A",
-     "tagline": "可埋伏 · 等待首次记账",
+     "short": "影子 Kimi A",
+     "tagline": "可埋伏 · 15分钟止损确认 · 本金 60 万",
      "init": 600000.0,
      "cash": 600000.0,
-     "available": false,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "equity_history": [
+      {
+       "date": "20261204",
+       "equity": 600000.0
+      },
+      {
+       "date": "20261207",
+       "equity": 600000.0
+      },
+      {
+       "date": "20261208",
+       "equity": 600000.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
      "tomorrow_buys": [],
      "history": []
@@ -872,44 +996,138 @@
     {
      "id": "shadow-kimi-b",
      "name": "Kimi 焚诀 · B",
-     "short": "Kimi 焚诀 · B",
-     "tagline": "观察池增强 · 等待首次记账",
+     "short": "影子 Kimi B",
+     "tagline": "观察池增强 · 15分钟止损确认 · 本金 10 万",
      "init": 100000.0,
-     "cash": 100000.0,
-     "available": false,
+     "cash": 102577.85206024999,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
-     "today_trades": [],
-     "tomorrow_buys": [],
-     "history": []
+     "equity_history": [
+      {
+       "date": "20261204",
+       "equity": 100000.0
+      },
+      {
+       "date": "20261207",
+       "equity": 102600.0
+      },
+      {
+       "date": "20261208",
+       "equity": 102600.0
+      }
+     ],
+     "today_date": "20261208",
+     "today_trades": [
+      {
+       "slice": "B",
+       "action": "卖出",
+       "code": "603151.SH",
+       "name": "邦基科技",
+       "qty": 1100,
+       "price": 19.77,
+       "pnl": 2583.26,
+       "reason": "tp止盈"
+      }
+     ],
+     "tomorrow_buys": [
+      {
+       "slice": "B",
+       "code": "688836.SH",
+       "name": "宇树科技-W",
+       "sector": "机械设备",
+       "reason": "观察池增强(vol5_20=0.757, role=核心)"
+      }
+     ],
+     "history": [
+      {
+       "slice": "B",
+       "code": "603151.SH",
+       "name": "邦基科技",
+       "qty": 1100,
+       "open_date": "20261207",
+       "open_price": 17.387,
+       "open_reason": "观察池增强(vol5_20=0.687, role=核心)",
+       "close_date": "20261208",
+       "close_price": 19.77,
+       "close_reason": "tp止盈",
+       "pnl": 2583.26,
+       "pnl_pct": 0.13506747465452246
+      }
+     ]
     },
     {
      "id": "shadow-kimi-c",
      "name": "Kimi 焚诀 · C",
-     "short": "Kimi 焚诀 · C",
-     "tagline": "D池回踩 · 等待首次记账",
+     "short": "影子 Kimi C",
+     "tagline": "D池回踩 · 15分钟止损确认 · 本金 30 万",
      "init": 300000.0,
-     "cash": 300000.0,
-     "available": false,
-     "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "cash": 227265.17683900002,
+     "positions": [
+      {
+       "slice": "C",
+       "slice_label": "D池回踩",
+       "code": "603799.SH",
+       "name": "华友钴业",
+       "sector": "watchlist",
+       "qty": 2200,
+       "entry_price": 33.053,
+       "entry_date": "20261207",
+       "price": 33.49,
+       "price_date": "20261208",
+       "tp_line": null,
+       "sl_line": 30.078,
+       "unreal": 961.4,
+       "ret": 0.013221190209663503
+      }
+     ],
+     "equity_history": [
+      {
+       "date": "20261204",
+       "equity": 300000.0
+      },
+      {
+       "date": "20261207",
+       "equity": 298300.0
+      },
+      {
+       "date": "20261208",
+       "equity": 300900.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
-     "tomorrow_buys": [],
+     "tomorrow_buys": [
+      {
+       "slice": "C",
+       "code": "301265.SZ",
+       "name": "华新科技",
+       "sector": "稀土永磁",
+       "reason": "D池回踩(role=核心, 板块净流入=21.2亿)"
+      },
+      {
+       "slice": "C",
+       "code": "002164.SZ",
+       "name": "宁波东力",
+       "sector": "机械设备",
+       "reason": "D池回踩(role=潜在核心, 板块净流入=62.9亿)"
+      }
+     ],
      "history": []
     },
     {
      "id": "shadow-mavis-a",
      "name": "Mavis 焚诀 · A",
-     "short": "Mavis 焚诀 · A",
-     "tagline": "稳健中线 · 等待首次记账",
+     "short": "影子 Mavis A",
+     "tagline": "稳健中线 · 15分钟止损确认 · 本金 100 万",
      "init": 1000000.0,
      "cash": 1000000.0,
-     "available": false,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "equity_history": [
+      {
+       "date": "20261208",
+       "equity": 1000000.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
      "tomorrow_buys": [],
      "history": []
@@ -917,29 +1135,73 @@
     {
      "id": "shadow-mavis-b",
      "name": "Mavis 焚诀 · B",
-     "short": "Mavis 焚诀 · B",
-     "tagline": "进攻超短 · 等待首次记账",
+     "short": "影子 Mavis B",
+     "tagline": "进攻超短 · 15分钟止损确认 · 本金 100 万",
      "init": 1000000.0,
      "cash": 1000000.0,
-     "available": false,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "equity_history": [
+      {
+       "date": "20261208",
+       "equity": 1000000.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
-     "tomorrow_buys": [],
+     "tomorrow_buys": [
+      {
+       "slice": "B",
+       "code": "002164.SZ",
+       "name": "宁波东力",
+       "sector": "机械设备",
+       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 1/5"
+      },
+      {
+       "slice": "B",
+       "code": "688836.SH",
+       "name": "宇树科技-W",
+       "sector": "机械设备",
+       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 2/5"
+      },
+      {
+       "slice": "B",
+       "code": "688347.SH",
+       "name": "华虹宏力",
+       "sector": "融资融券",
+       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 3/5"
+      },
+      {
+       "slice": "B",
+       "code": "688981.SH",
+       "name": "中芯国际",
+       "sector": "基金减仓",
+       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 4/5"
+      },
+      {
+       "slice": "B",
+       "code": "002747.SZ",
+       "name": "埃斯顿",
+       "sector": "机械设备",
+       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 5/5"
+      }
+     ],
      "history": []
     },
     {
      "id": "shadow-mavis-c",
      "name": "Mavis 焚诀 · C",
-     "short": "Mavis 焚诀 · C",
-     "tagline": "缩量超短 · 等待首次记账",
+     "short": "影子 Mavis C",
+     "tagline": "缩量超短 · 15分钟止损确认 · 本金 100 万",
      "init": 1000000.0,
      "cash": 1000000.0,
-     "available": false,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "equity_history": [
+      {
+       "date": "20261208",
+       "equity": 1000000.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
      "tomorrow_buys": [],
      "history": []
@@ -947,21 +1209,62 @@
     {
      "id": "shadow-mavis-d",
      "name": "Mavis 焚诀 · D",
-     "short": "Mavis 焚诀 · D",
-     "tagline": "C末D初结合(实验) · 等待首次记账",
+     "short": "影子 Mavis D",
+     "tagline": "C末D初结合(实验) · 15分钟止损确认 · 本金 100 万",
      "init": 1000000.0,
      "cash": 1000000.0,
-     "available": false,
      "positions": [],
-     "equity_history": [],
-     "today_date": "",
+     "equity_history": [
+      {
+       "date": "20261208",
+       "equity": 1000000.0
+      }
+     ],
+     "today_date": "20261208",
      "today_trades": [],
-     "tomorrow_buys": [],
+     "tomorrow_buys": [
+      {
+       "slice": "D",
+       "code": "688981.SH",
+       "name": "中芯国际",
+       "sector": "基金减仓",
+       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 1/5"
+      },
+      {
+       "slice": "D",
+       "code": "688347.SH",
+       "name": "华虹宏力",
+       "sector": "融资融券",
+       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 2/5"
+      },
+      {
+       "slice": "D",
+       "code": "688836.SH",
+       "name": "宇树科技-W",
+       "sector": "机械设备",
+       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 3/5"
+      },
+      {
+       "slice": "D",
+       "code": "002747.SZ",
+       "name": "埃斯顿",
+       "sector": "机械设备",
+       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 4/5"
+      },
+      {
+       "slice": "D",
+       "code": "002164.SZ",
+       "name": "宁波东力",
+       "sector": "机械设备",
+       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 5/5"
+      }
+     ],
      "history": []
     }
    ],
    "demo": false,
-   "pending": true
+   "pending": false,
+   "inherited_through": "20261208"
   }
  }
 }
