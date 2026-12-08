@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09 03:25:12",
+ "generated_at": "2026-12-09 06:02:58",
  "quote_source": "qt.gtimg.cn",
  "quote_count": 1,
  "groups": [
@@ -85,7 +85,7 @@
    "available": true,
    "account": "Mavis 模拟盘 · A/B/C/D 四子账户",
    "created_at": "2026-12-07T20:00:14",
-   "last_run": "20261208",
+   "last_run": "20261209",
    "n_trades": 0,
    "realized_pnl": 0.0,
    "closed_trades": 0,
@@ -131,6 +131,10 @@
    "equity_history": [
     {
      "date": "20261208",
+     "equity": 4000000.0
+    },
+    {
+     "date": "20261209",
      "equity": 4000000.0
     }
    ]
@@ -310,7 +314,7 @@
   }
  ],
  "v2": {
-  "generated_at": "20261208",
+  "generated_at": "20261209",
   "cd_screen": {
    "date": "20261208",
    "title": "自动筛选 · 2026-12-08",
@@ -421,9 +425,13 @@
      {
       "date": "20261208",
       "equity": 1000000.0
+     },
+     {
+      "date": "20261209",
+      "equity": 1000000.0
      }
     ],
-    "today_date": "20261208",
+    "today_date": "20261209",
     "today_trades": [],
     "tomorrow_buys": [],
     "history": []
@@ -440,47 +448,15 @@
      {
       "date": "20261208",
       "equity": 1000000.0
+     },
+     {
+      "date": "20261209",
+      "equity": 1000000.0
      }
     ],
-    "today_date": "20261208",
+    "today_date": "20261209",
     "today_trades": [],
-    "tomorrow_buys": [
-     {
-      "slice": "B",
-      "code": "002164.SZ",
-      "name": "宁波东力",
-      "sector": "机械设备",
-      "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 1/5"
-     },
-     {
-      "slice": "B",
-      "code": "688836.SH",
-      "name": "宇树科技-W",
-      "sector": "机械设备",
-      "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 2/5"
-     },
-     {
-      "slice": "B",
-      "code": "688347.SH",
-      "name": "华虹宏力",
-      "sector": "融资融券",
-      "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 3/5"
-     },
-     {
-      "slice": "B",
-      "code": "688981.SH",
-      "name": "中芯国际",
-      "sector": "基金减仓",
-      "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 4/5"
-     },
-     {
-      "slice": "B",
-      "code": "002747.SZ",
-      "name": "埃斯顿",
-      "sector": "机械设备",
-      "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 5/5"
-     }
-    ],
+    "tomorrow_buys": [],
     "history": []
    },
    {
@@ -495,9 +471,13 @@
      {
       "date": "20261208",
       "equity": 1000000.0
+     },
+     {
+      "date": "20261209",
+      "equity": 1000000.0
      }
     ],
-    "today_date": "20261208",
+    "today_date": "20261209",
     "today_trades": [],
     "tomorrow_buys": [],
     "history": []
@@ -514,47 +494,15 @@
      {
       "date": "20261208",
       "equity": 1000000.0
+     },
+     {
+      "date": "20261209",
+      "equity": 1000000.0
      }
     ],
-    "today_date": "20261208",
+    "today_date": "20261209",
     "today_trades": [],
-    "tomorrow_buys": [
-     {
-      "slice": "D",
-      "code": "688981.SH",
-      "name": "中芯国际",
-      "sector": "基金减仓",
-      "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 1/5"
-     },
-     {
-      "slice": "D",
-      "code": "688347.SH",
-      "name": "华虹宏力",
-      "sector": "融资融券",
-      "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 2/5"
-     },
-     {
-      "slice": "D",
-      "code": "688836.SH",
-      "name": "宇树科技-W",
-      "sector": "机械设备",
-      "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 3/5"
-     },
-     {
-      "slice": "D",
-      "code": "002747.SZ",
-      "name": "埃斯顿",
-      "sector": "机械设备",
-      "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 4/5"
-     },
-     {
-      "slice": "D",
-      "code": "002164.SZ",
-      "name": "宁波东力",
-      "sector": "机械设备",
-      "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 5/5"
-     }
-    ],
+    "tomorrow_buys": [],
     "history": []
    },
    {
@@ -635,7 +583,7 @@
  },
  "v3": {
   "original": {
-   "generated_at": "20261208",
+   "generated_at": "20261209",
    "cd_screen": {
     "date": "20261208",
     "title": "自动筛选 · 2026-12-08",
@@ -746,9 +694,13 @@
       {
        "date": "20261208",
        "equity": 1000000.0
+      },
+      {
+       "date": "20261209",
+       "equity": 1000000.0
       }
      ],
-     "today_date": "20261208",
+     "today_date": "20261209",
      "today_trades": [],
      "tomorrow_buys": [],
      "history": []
@@ -765,47 +717,15 @@
       {
        "date": "20261208",
        "equity": 1000000.0
+      },
+      {
+       "date": "20261209",
+       "equity": 1000000.0
       }
      ],
-     "today_date": "20261208",
+     "today_date": "20261209",
      "today_trades": [],
-     "tomorrow_buys": [
-      {
-       "slice": "B",
-       "code": "002164.SZ",
-       "name": "宁波东力",
-       "sector": "机械设备",
-       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 1/5"
-      },
-      {
-       "slice": "B",
-       "code": "688836.SH",
-       "name": "宇树科技-W",
-       "sector": "机械设备",
-       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 2/5"
-      },
-      {
-       "slice": "B",
-       "code": "688347.SH",
-       "name": "华虹宏力",
-       "sector": "融资融券",
-       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 3/5"
-      },
-      {
-       "slice": "B",
-       "code": "688981.SH",
-       "name": "中芯国际",
-       "sector": "基金减仓",
-       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 4/5"
-      },
-      {
-       "slice": "B",
-       "code": "002747.SZ",
-       "name": "埃斯顿",
-       "sector": "机械设备",
-       "reason": "无过滤｜池子优先级 可埋伏4>可进攻3>D初2>C末1｜名次 5/5"
-      }
-     ],
+     "tomorrow_buys": [],
      "history": []
     },
     {
@@ -820,9 +740,13 @@
       {
        "date": "20261208",
        "equity": 1000000.0
+      },
+      {
+       "date": "20261209",
+       "equity": 1000000.0
       }
      ],
-     "today_date": "20261208",
+     "today_date": "20261209",
      "today_trades": [],
      "tomorrow_buys": [],
      "history": []
@@ -839,47 +763,15 @@
       {
        "date": "20261208",
        "equity": 1000000.0
+      },
+      {
+       "date": "20261209",
+       "equity": 1000000.0
       }
      ],
-     "today_date": "20261208",
+     "today_date": "20261209",
      "today_trades": [],
-     "tomorrow_buys": [
-      {
-       "slice": "D",
-       "code": "688981.SH",
-       "name": "中芯国际",
-       "sector": "基金减仓",
-       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 1/5"
-      },
-      {
-       "slice": "D",
-       "code": "688347.SH",
-       "name": "华虹宏力",
-       "sector": "融资融券",
-       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 2/5"
-      },
-      {
-       "slice": "D",
-       "code": "688836.SH",
-       "name": "宇树科技-W",
-       "sector": "机械设备",
-       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 3/5"
-      },
-      {
-       "slice": "D",
-       "code": "002747.SZ",
-       "name": "埃斯顿",
-       "sector": "机械设备",
-       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 4/5"
-      },
-      {
-       "slice": "D",
-       "code": "002164.SZ",
-       "name": "宁波东力",
-       "sector": "机械设备",
-       "reason": "无过滤（C末∪D初 全池）｜信号日涨幅升序（买还没涨起来的）｜名次 5/5"
-      }
-     ],
+     "tomorrow_buys": [],
      "history": []
     },
     {
@@ -959,7 +851,7 @@
    ]
   },
   "shadow": {
-   "generated_at": "20261208",
+   "generated_at": "20261209",
    "cd_screen": {
     "date": "20261208",
     "title": "自动筛选 · 2026-12-08",
