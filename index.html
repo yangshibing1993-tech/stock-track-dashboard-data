@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟盘看板 v3 · 原版 / 焚诀影子</title>
+<style>
+:root{
+  --bg:#FBFAF7;--paper:#FFFFFF;--ink:#1A1A18;--ink2:#5A5A55;--ink3:#6E6E66;
+  --hair:#E4E1D9;--accent:#7A5C3E;--accent-soft:#F3EDE4;--up:#B3261E;--down:#1F7A52;
+  --flag-up-bg:#F7E7E4;--flag-down-bg:#E7F1EC;
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+  --sans:"HarmonyOS Sans SC","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+body.shadow{
+  --bg:#040508;--paper:#000000;--ink:#E5E5E7;--ink2:#A5A5AA;--ink3:#919199;
+  --hair:#1B1E26;--accent:#85A3C1;--accent-soft:#0C121B;--up:#4CD9E1;--down:#DE85AD;
+  --flag-up-bg:#08181B;--flag-down-bg:#180E13;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink2)}
+.muted{color:var(--ink3)}
+h1,h2,h3{margin:0;font-weight:600}
+a{color:inherit;text-decoration:none}
+
+.top{padding:16px 32px;border-bottom:1px solid var(--hair);background:var(--paper);
+  position:sticky;top:0;z-index:9}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand b{font:600 12px/1 var(--mono);letter-spacing:.2em;color:var(--ink3);text-transform:uppercase}
+.dir{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);
+  border-radius:999px;padding:4px 9px}
+.mode-toggle{font:600 12px/1 var(--sans);color:var(--paper);background:var(--ink);
+  border:1px solid var(--ink);border-radius:7px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+.mode-toggle:hover{background:var(--accent);border-color:var(--accent)}
+.mode-notice{display:none;margin:0;padding:12px 16px;border:1px dashed var(--accent);
+  border-radius:8px;color:var(--accent);background:var(--accent-soft);font-size:13px}
+body.shadow .mode-notice{display:block}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--ink2);padding:5px 11px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--accent-soft)}
+nav a.on{background:var(--ink);color:var(--paper)}
+.stamp{margin-left:auto;font:11.5px/1.6 var(--mono);color:var(--ink3)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:32px 32px 80px}
+.card{background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:24px 28px;margin-top:22px}
+.card-h{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.card-h h2{font-family:var(--serif);font-size:20px;font-weight:700}
+.card-h .hint{font-size:12.5px;color:var(--ink3)}
+.unit{margin-left:auto;font:11px/1.6 var(--mono);color:var(--ink3);letter-spacing:.05em}
+.empty{color:var(--ink3);font-size:14px;padding:18px 0;text-align:center}
+
+/* CD 筛选 */
+.cd h1,.cd h2{font-family:var(--serif);font-size:17px;margin:20px 0 8px}
+.cd h3{font-size:15px;margin:16px 0 6px}
+.cd p{margin:8px 0;font-size:14px;color:var(--ink2)}
+.cd ul{padding-left:20px;font-size:14px;color:var(--ink2)}
+.cd table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+.cd th,.cd td{border-bottom:1px solid var(--hair);padding:7px 10px;text-align:left}
+.cd th{color:var(--ink3);font-weight:500;font-size:12px}
+.cd td:nth-child(n+3){font-family:var(--mono)}
+.cd strong{color:var(--ink)}
+
+/* 持仓速览 */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.qcol-h{font-size:13px;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:baseline}
+.qcol-h .cnt{font:12px/1 var(--mono);color:var(--ink3)}
+.qcard{padding:16px 0;border-bottom:1px solid var(--hair)}
+.qtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qtop .nm{font-family:var(--serif);font-size:19px;font-weight:700}
+.qtop .cd2{font:12px/1 var(--mono);color:var(--ink3)}
+.holder{margin-left:auto;font:600 11.5px/1 var(--sans);color:var(--accent);background:var(--accent-soft);
+  padding:5px 10px;border-radius:4px;cursor:pointer;border:0}
+.qmid{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.qmid .k{color:var(--ink3);margin-right:6px;font-size:12px}
+.qmid .v{font-family:var(--mono);font-weight:600}
+.flag{display:inline-block;margin-top:10px;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:4px;
+  background:var(--flag-up-bg);color:var(--up)}
+.flag.ok{background:var(--flag-down-bg);color:var(--down)}
+
+/* 权益走势 */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chipbtn{font:13px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--hair);
+  border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chipbtn .sw{width:9px;height:9px;border-radius:50%;background:var(--hair)}
+.chipbtn.on{color:var(--ink);border-color:var(--ink)}
+.chipbtn.on .sw{background:var(--c)}
+.chipbtn.util{color:var(--accent);border-style:dashed}
+.legend-note{font-size:12px;color:var(--ink3);margin-top:8px}
+svg text{font-family:var(--mono)}
+
+/* 持仓与盈亏表 */
+details.det summary{cursor:pointer;list-style:none;font-size:14px;color:var(--ink2)}
+details.det summary::-webkit-details-marker{display:none}
+.chev{display:inline-block;transition:transform .15s;margin-right:6px;color:var(--ink3)}
+details[open] .chev{transform:rotate(90deg)}
+.tbl{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--hair);text-align:right;font-family:var(--mono);white-space:nowrap}
+.tbl th{color:var(--ink3);font-weight:500;font-size:12px}
+.tbl th.l,.tbl td.l{text-align:left;font-family:var(--sans)}
+
+/* 详情页 */
+.dhead{padding:36px 0 6px}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.dhead h1{font-family:var(--serif);font-size:34px;font-weight:700;margin-top:12px}
+.dhead .sub{color:var(--ink3);font-size:13.5px;margin-top:6px}
+.dhero{display:flex;gap:56px;align-items:baseline;flex-wrap:wrap;margin-top:22px}
+.dhero .big{font-family:var(--serif);font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.dhero .big .u{font:400 16px/1 var(--sans);color:var(--ink3);margin-left:8px}
+.dhero .item .k{font-size:12px;color:var(--ink3)}
+.dhero .item .v{font-family:var(--mono);font-size:24px;font-weight:600}
+.act{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:14px 0}
+.act .t{font-weight:600;font-size:14.5px}
+.act p{margin:5px 0 0;font-size:13.5px;color:var(--ink2)}
+.sub-h{font-family:var(--serif);font-size:16px;font-weight:700;margin:20px 0 4px;color:var(--ink)}
+
+/* 历史战绩 */
+.htools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.htabs{display:flex;gap:4px}
+.htab{font:13px/1 var(--sans);padding:8px 16px;border-radius:6px;border:1px solid transparent;
+  background:none;color:var(--ink2);cursor:pointer}
+.htab.on{background:var(--ink);color:var(--paper)}
+select.msel{font:13px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--hair);
+  border-radius:6px;padding:8px 12px}
+.hsum{font-size:13px;color:var(--ink2);margin:6px 0 12px}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink3);line-height:1.9}
+
+@media (max-width:860px){
+  .quick{grid-template-columns:1fr}
+  .wrap{padding:20px 16px 60px}
+  .top{padding:12px 16px}
+  .stamp{display:none}
+  .dhead h1{font-size:26px}
+  .dhero .big{font-size:40px}
+  .tbl-wrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false">切换影子版</button>
+  <div class="brand"><b>模拟盘看板</b> <span class="dir" id="modeTag">v3 原版</span></div>
+  <nav id="nav"></nav>
+  <span class="stamp" id="stamp"></span>
+</div></header>
+<main class="wrap">
+  <p class="mode-notice" id="modeNotice">影子账户尚未初始化，等待首次记账；当前不展示替代或演示数据。</p>
+  <div id="app"></div>
+</main>
+<script src="data.js"></script>
+<script>
+(function(){
+const DATA = window.PROTO_V3;
+let mode = 'original', D = DATA.original, GS = D.groups;
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wan = v=>(v/10000).toFixed(2);
+const wanS = v=>(v>0?'+':v<0?'-':'')+wan(Math.abs(v));
+const money = v=>Number(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const moneyS = v=>(v>0?'+':v<0?'-':'')+money(Math.abs(v));
+const price = v=>v==null?'—':Number(v).toFixed(2);
+const pct = v=>v==null?'—':(v>0?'+':v<0?'-':'')+(Math.abs(v)*100).toFixed(2)+'%';
+const d8 = s=>{s=String(s||'');return s.length===8?s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8):(s||'—');};
+const cls = v=>v>0?'up':v<0?'down':'flat';
+const REASON_MAP = {'tp止盈':'止盈卖出（TP = Take Profit，触及止盈线）','sl止损':'止损卖出（SL = Stop Loss，跌破止损线）'};
+const reasonText = r=>REASON_MAP[r]||r;
+const equity = g=>g.cash+g.positions.reduce((a,p)=>a+p.qty*p.price,0);
+const pnl = g=>equity(g)-g.init;
+const PALETTE = ['#7A5C3E','#B3261E','#1F7A52','#2C5F8A','#8A6A12','#7A4E8F','#4A6B57'];
+const SHADOW_PALETTE = ['#85A3C1','#4CD9E1','#DE85AD','#D3A075','#7595ED','#85B170','#B594A8'];
+function colorize(){
+  const colors=mode==='shadow'?SHADOW_PALETTE:PALETTE;
+  GS.forEach((g,i)=>g._color=colors[i%colors.length]);
+}
+colorize();
+
+/* ---------- 通用 SVG 折线图 ---------- */
+function lineChart(series, opts){
+  opts = opts||{};
+  const W=1100,H=opts.h||300,P={l:64,r:16,t:16,b:34};
+  const dates=[...new Set(series.flatMap(s=>s.data.map(p=>p.date)))].sort();
+  if(!dates.length) return '<div class="empty">暂无净值数据</div>';
+  const vals=series.flatMap(s=>s.data.map(p=>p.equity));
+  let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(lo===hi){lo-=1000;hi+=1000;}
+  const pad=(hi-lo)*.08; lo-=pad;hi+=pad;
+  const x=d=>dates.length===1?(P.l+(W-P.l-P.r)/2):P.l+dates.indexOf(d)/(dates.length-1)*(W-P.l-P.r);
+  const y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
+  let g='';
+  for(let i=0;i<=4;i++){
+    const v=lo+(hi-lo)*i/4, yy=y(v);
+    g+=`<line x1="${P.l}" y1="${yy}" x2="${W-P.r}" y2="${yy}" stroke="var(--hair)" stroke-width="1"/>
+        <text x="${P.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--ink3)">${wan(v)}</text>`;
+  }
+  dates.forEach(d=>{
+    g+=`<text x="${x(d)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--ink3)">${d8(d).slice(5)}</text>`;
+  });
+  series.forEach(s=>{
+    if(!s.data.length)return;
+    const pts=s.data.map(p=>`${x(p.date)},${y(p.equity)}`).join(' ');
+    g+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    s.data.forEach(p=>{
+      g+=`<circle cx="${x(p.date)}" cy="${y(p.equity)}" r="3.4" fill="${s.color}"/>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg>`;
+}
+
+/* ---------- 导航与路由 ---------- */
+function nav(){
+  const h=location.hash||'#/';
+  $('#nav').innerHTML=`<a href="#/" class="${h==='#/'?'on':''}">主页</a>`+
+    GS.map(g=>`<a href="#/g/${g.id}" class="${h==='#/g/'+g.id?'on':''}">${esc(g.name)}</a>`).join('');
+  $('#stamp').textContent='数据记账日 '+d8(D.generated_at);
+}
+function route(){
+  nav();
+  const h=location.hash||'#/';
+  const m=h.match(/^#\/g\/(.+)$/);
+  if(m){const g=GS.find(x=>x.id===m[1]); if(g)return detail(g);}
+  home();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 主页 ---------- */
+let sel=new Set(GS.map(g=>g.id));
+function home(){
+  const all=GS.flatMap(g=>g.positions.map(p=>({...p,_g:g})));
+  const win=all.filter(p=>p.unreal>0), lose=all.filter(p=>p.unreal<=0);
+  $('#app').innerHTML=`
+  <section class="card"><div class="card-h"><h2>${esc(D.cd_screen.title)}</h2>
+    <span class="hint">当日收盘后 CD 筛选结果 · 原文照搬</span></div>
+    <div class="cd">${D.cd_screen.html}</div></section>
+
+  <section class="card"><div class="card-h"><h2>持仓速览</h2>
+    <span class="hint">全部子账户 · 按收盘浮动盈亏分左右两栏</span><span class="unit">金额单位：元</span></div>
+    <div class="quick">
+      <div><div class="qcol-h"><span class="up">浮盈</span><span class="cnt">${win.length} 只</span></div>
+        ${win.length?win.map(qcard).join(''):'<div class="empty">暂无浮盈持仓</div>'}</div>
+      <div><div class="qcol-h"><span class="down">浮亏 / 持平</span><span class="cnt">${lose.length} 只</span></div>
+        ${lose.length?lose.map(qcard).join(''):'<div class="empty">暂无浮亏持仓</div>'}</div>
+    </div></section>
+
+  <section class="card"><div class="card-h"><h2>账户权益走势</h2>
+    <span class="hint">7 组交易员 · 点击标签单选/多选叠加</span><span class="unit">单位：万元</span></div>
+    <div class="chips" id="chips"></div>
+    <div id="eqchart"></div>
+    <div class="legend-note">净值来自各盘记账日权益序列；上线仅数日，曲线随交易日增加。</div></section>
+
+  <section class="card"><div class="card-h"><h2>持仓与盈亏</h2><span class="hint">默认收起，点开看个股明细</span></div>
+    <details class="det"><summary><span class="chev">▶</span>持仓明细 · ${all.length} 只</summary>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th class="l">标的</th><th class="l">归属账户</th><th>数量</th><th>成本价</th><th>现价</th>
+      <th>市值(元)</th><th>浮动盈亏(元)</th><th>收益率</th><th class="l">止盈/止损线</th></tr></thead>
+      <tbody>${all.map(p=>`<tr>
+        <td class="l">${esc(p.name)} <span class="muted">${esc(p.code)}</span></td>
+        <td class="l">${esc(p._g.name)} · ${esc(p.slice)}</td>
+        <td>${p.qty}</td><td>${price(p.entry_price)}</td><td>${price(p.price)}</td>
+        <td>${money(p.qty*p.price)}</td>
+        <td class="${cls(p.unreal)}">${moneyS(p.unreal)}</td>
+        <td class="${cls(p.ret)}">${pct(p.ret)}</td>
+        <td class="l muted">${p.tp_line?price(p.tp_line):'—'} / ${p.sl_line?price(p.sl_line):'—'}</td>
+      </tr>`).join('')||'<tr><td colspan="9" class="l muted">暂无持仓</td></tr>'}</tbody></table></div></details></section>
+
+  <section class="card"><div class="card-h"><h2>历史战绩</h2>
+    <span class="hint">全部 7 组交易员 · 已平仓交易按月归档</span><span class="unit">金额单位：元</span></div>
+    <div class="htools"><div class="htabs" id="htabs"></div><select class="msel" id="msel"></select></div>
+    <div class="hsum" id="hsum"></div><div id="htable"></div></section>
+
+  <p class="foot">V3 样板 · ${mode==='shadow'?'焚诀影子 V0：15 分钟止损确认。反色仅用于区分数据模式。':'V2 原版数据与布局。'} 模拟盘，非真实交易，不构成投资建议。</p>`;
+  renderChips(); renderEq();
+  initHistory(GS.flatMap(g=>g.history.map(t=>({...t,_g:g}))), D.generated_at, true);
+}
+function qcard(p){
+  let flag='';
+  if(p.tp_line&&p.price>=p.tp_line) flag=`<span class="flag">已达止盈 · 止盈线 ${price(p.tp_line)}</span>`;
+  else if(p.sl_line) flag=`<span class="flag ok">距止损 ${Math.abs((p.sl_line-p.price)/p.price*100).toFixed(2)}% · 止损线 ${price(p.sl_line)}</span>`;
+  return `<div class="qcard"><div class="qtop"><span class="nm">${esc(p.name)}</span>
+    <span class="cd2">${esc(p.code)}</span>
+    <a class="holder" href="#/g/${p._g.id}">${esc(p._g.name)} · ${esc(p.slice)} ${esc(p.slice_label||'')}</a></div>
+    <div class="qmid">
+      <div><span class="k">现价</span><span class="v">${price(p.price)}</span><span class="muted" style="font-size:11px"> ${d8(p.price_date)}</span></div>
+      <div><span class="k">成本</span><span class="v">${price(p.entry_price)}</span></div>
+      <div><span class="k">数量</span><span class="v">${p.qty}</span></div>
+      <div><span class="k">浮动盈亏</span><span class="v ${cls(p.unreal)}">${moneyS(p.unreal)}</span></div>
+      <div><span class="k">收益率</span><span class="v ${cls(p.ret)}">${pct(p.ret)}</span></div>
+    </div>${flag}</div>`;
+}
+function renderChips(){
+  $('#chips').innerHTML=GS.map(g=>`<button class="chipbtn ${sel.has(g.id)?'on':''}" style="--c:${g._color}" data-id="${g.id}">
+    <span class="sw" style="${sel.has(g.id)?'background:'+g._color:''}"></span>${esc(g.name)}</button>`).join('')+
+    `<button class="chipbtn util" data-util="all">全选</button><button class="chipbtn util" data-util="none">清空</button>`;
+  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.util==='all')sel=new Set(GS.map(g=>g.id));
+    else if(b.dataset.util==='none')sel=new Set();
+    else{sel.has(b.dataset.id)?sel.delete(b.dataset.id):sel.add(b.dataset.id);}
+    renderChips();renderEq();
+  });
+}
+function renderEq(){
+  const series=GS.filter(g=>sel.has(g.id)).map(g=>({color:g._color,data:g.equity_history}));
+  $('#eqchart').innerHTML=series.length?lineChart(series):'<div class="empty">未选择任何账户</div>';
+}
+
+/* ---------- 详情页 ---------- */
+function disposition(p){
+  if(p.tp_line&&p.price>=p.tp_line)
+    return {action:'止盈清仓',reason:`现价 ${price(p.price)} 已触及止盈线 ${price(p.tp_line)}，浮盈 ${pct(p.ret)}，按纪律执行止盈。`,hot:true};
+  if(p.sl_line&&p.price<=p.sl_line)
+    return {action:'止损清仓',reason:`现价 ${price(p.price)} 已跌破止损线 ${price(p.sl_line)}，按纪律止损。`,hot:true};
+  const bits=[];
+  if(p.tp_line)bits.push(`距止盈 ${((p.tp_line-p.price)/p.price*100).toFixed(2)}%（${price(p.tp_line)}）`);
+  if(p.sl_line)bits.push(`距止损 ${((p.price-p.sl_line)/p.price*100).toFixed(2)}%（${price(p.sl_line)}）`);
+  return {action:'继续持有',reason:`现价 ${price(p.price)}，${bits.join('；')||'未设线位'}，未触发任何纪律条件。`,hot:false};
+}
+function detail(g){
+  if(g.available===false){
+    $('#app').innerHTML=`<section class="card"><div class="card-h"><h2>${esc(g.name)}</h2></div>
+      <div class="empty">影子账户尚未初始化，等待首次记账。</div></section>
+      <p class="foot"><a href="#/" style="color:var(--accent)">← 返回主页</a></p>`;
+    return;
+  }
+  const eq=equity(g), p=pnl(g), ret=p/g.init;
+  const hist=g.equity_history;
+  $('#app').innerHTML=`
+  <div class="dhead"><p class="eyebrow">${esc(g.name)} · 详情</p>
+    <h1>${esc(g.tagline)}</h1>
+    <div class="dhero">
+      <div><div class="big num">${wan(eq)}<span class="u">万 · 账户权益</span></div></div>
+      <div class="item"><div class="k">累计盈亏</div><div class="v ${cls(p)}">${wanS(p)} 万</div></div>
+      <div class="item"><div class="k">累计收益率</div><div class="v ${cls(ret)}">${pct(ret)}</div></div>
+      <div class="item"><div class="k">持仓</div><div class="v">${g.positions.length} 只</div></div>
+      <div class="item"><div class="k">可用现金</div><div class="v">${wan(g.cash)} 万</div></div>
+    </div></div>
+
+  <section class="card"><div class="card-h"><h2>账户净值曲线</h2>
+    <span class="hint">${hist.length} 个记账日</span><span class="unit">单位：万元</span></div>
+    ${lineChart([{color:g._color,data:hist}])}</section>
+
+  <section class="card"><div class="card-h"><h2>当日操作记录</h2>
+    <span class="hint">${d8(g.today_date)} · 报告生成当天实际执行的动作</span></div>
+    ${g.today_trades.length?g.today_trades.map(t=>`
+      <div class="act"><div class="t">${esc(t.action)} · ${esc(t.name)} <span class="muted num" style="font-size:12px">${esc(t.code)}</span></div>
+      <p>${t.slice} 子账户 · ${t.qty} 股 @ ${price(t.price)} 元
+      ${t.pnl!=null?` · 盈亏 <b class="${cls(t.pnl)}">${moneyS(t.pnl)} 元</b>`:''}</p>
+      ${t.reason?`<p>原因：${esc(reasonText(t.reason))}</p>`:''}</div>`).join('')
+    :'<div class="empty">当日无操作</div>'}</section>
+
+  <section class="card"><div class="card-h"><h2>明日操作计划</h2>
+    <span class="hint">新开仓 + 现有持仓的次日处置，均附原因</span></div>
+    <h3 class="sub-h">一、次日持仓处置</h3>
+    ${g.positions.length?g.positions.map(p=>{const d=disposition(p);return `
+      <div class="act"><div class="t">${d.hot?'<span class="up">':'<span>'}${d.action}</span> · ${esc(p.name)}
+        <span class="muted num" style="font-size:12px">${esc(p.code)}</span></div>
+      <p>${esc(d.reason)}</p></div>`;}).join('')
+    :'<div class="empty">当前无持仓，无处置事项</div>'}
+    <h3 class="sub-h">二、新开仓计划（T+1 开盘执行）</h3>
+    ${g.tomorrow_buys.length?g.tomorrow_buys.map((b,i)=>`
+      <div class="act"><div class="t">${i+1}. ${esc(b.name)} <span class="muted num" style="font-size:12px">${esc(b.code)}</span></div>
+      <p>${esc(b.slice)} 子账户 · ${esc(b.sector)}</p>
+      <p>原因：${esc(b.reason)}</p></div>`).join('')
+    :'<div class="empty">明日无新开仓计划</div>'}</section>
+
+  <section class="card"><div class="card-h"><h2>历史战绩</h2>
+    <span class="hint">已平仓交易 · 按月归档</span><span class="unit">金额单位：元</span></div>
+    <div class="htools"><div class="htabs" id="htabs"></div><select class="msel" id="msel"></select></div>
+    <div class="hsum" id="hsum"></div><div id="htable"></div></section>
+
+  <p class="foot"><a href="#/" style="color:var(--accent)">← 返回主页</a> · 模拟盘，非真实交易，不构成投资建议。</p>`;
+  initHistory(g.history, g.today_date, false);
+  window.scrollTo(0,0);
+}
+
+/* 历史战绩：范围 + 月份下拉 */
+let hRange='m1', hMonth='';
+function initHistory(trades, refDate, showGroup){
+  hRange='m1';
+  function render(){
+    const now=new Date(d8(refDate)||Date.now());
+    const cutoff=new Date(now);
+    if(hRange==='m1')cutoff.setMonth(now.getMonth());           // 本月
+    else if(hRange==='m3')cutoff.setMonth(now.getMonth()-3);   // 近三月
+    else cutoff.setMonth(now.getMonth()-6);                     // 近半年
+    const inRange=trades.filter(t=>{
+      if(hRange==='m1')return d8(t.close_date).slice(0,7)===d8(refDate).slice(0,7);
+      return new Date(d8(t.close_date))>=cutoff;
+    });
+    const months=[...new Set(inRange.map(t=>d8(t.close_date).slice(0,7)))].sort().reverse();
+    if(!months.includes(hMonth))hMonth=months[0]||'';
+    const rows=inRange.filter(t=>!hMonth||d8(t.close_date).slice(0,7)===hMonth)
+      .sort((a,b)=>String(b.close_date).localeCompare(String(a.close_date)));
+    const sum=rows.reduce((a,t)=>a+(t.pnl||0),0);
+    const wins=rows.filter(t=>t.pnl>0).length;
+    $('#htabs').innerHTML=[['m1','本月'],['m3','近三月'],['m6','近半年']].map(([k,l])=>
+      `<button class="htab ${hRange===k?'on':''}" data-r="${k}">${l}</button>`).join('');
+    $('#msel').innerHTML=months.length?months.map(m=>`<option ${m===hMonth?'selected':''}>${m}</option>`).join('')
+      :'<option value="">暂无月份</option>';
+    $('#hsum').innerHTML=rows.length?`共 ${rows.length} 笔 · 胜率 ${(wins/rows.length*100).toFixed(0)}% · 合计盈亏 <b class="${cls(sum)}">${moneyS(sum)} 元</b>`:'';
+    $('#htable').innerHTML=rows.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th class="l">标的</th>${showGroup?'<th class="l">归属账户</th>':''}<th class="l">子账户</th><th>开仓时间</th><th>开仓价</th><th>清仓时间</th><th>清仓价</th>
+      <th>盈亏金额</th><th>盈亏比例</th><th class="l">开仓原因</th><th class="l">清仓原因</th></tr></thead>
+      <tbody>${rows.map(t=>`<tr>
+        <td class="l">${esc(t.name)} <span class="muted">${esc(t.code)}</span></td>
+        ${showGroup?`<td class="l">${esc(t._g?t._g.name:'—')}</td>`:''}
+        <td class="l">${esc(t.slice)}</td>
+        <td>${d8(t.open_date)}</td><td>${price(t.open_price)}</td>
+        <td>${d8(t.close_date)}</td><td>${price(t.close_price)}</td>
+        <td class="${cls(t.pnl)}">${t.pnl==null?'—':moneyS(t.pnl)}</td>
+        <td class="${cls(t.pnl)}">${pct(t.pnl_pct)}</td>
+        <td class="l" style="white-space:normal;min-width:180px;font-size:12px">${esc(reasonText(t.open_reason)||'—')}</td>
+        <td class="l" style="white-space:normal;min-width:160px;font-size:12px">${esc(reasonText(t.close_reason)||'—')}</td>
+      </tr>`).join('')}</tbody></table></div>`
+    :'<div class="empty">该范围内暂无已平仓交易</div>';
+    $('#htabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{hRange=b.dataset.r;render();});
+    $('#msel').onchange=e=>{hMonth=e.target.value;render();};
+  }
+  render();
+}
+
+function setMode(next){
+  mode=next;
+  D=DATA[mode];
+  GS=D.groups;
+  document.body.classList.toggle('shadow',mode==='shadow');
+  $('#modeToggle').textContent=mode==='shadow'?'返回原版':'切换影子版';
+  $('#modeToggle').setAttribute('aria-pressed',String(mode==='shadow'));
+  $('#modeTag').textContent=mode==='shadow'?'v3 焚诀影子':'v3 原版';
+  $('#modeNotice').textContent=D.pending
+    ?'影子账户尚未初始化，等待首次记账；当前不展示替代或演示数据。'
+    :D.inherited_through
+      ?`已继承原账户截至 ${d8(D.inherited_through)} 的历史与状态；此后才是焚诀影子 V0 的独立运行结果。`
+      :'焚诀影子 V0 · 七个独立交易员 · 仅止损改为 15 分钟确认。';
+  document.title=mode==='shadow'?'模拟盘看板 v3 · 焚诀影子':'模拟盘看板 v3 · 原版';
+  colorize();
+  sel=new Set(GS.map(g=>g.id));
+  if(location.hash&&location.hash!=='#/')location.hash='#/';
+  else route();
+}
+$('#modeToggle').onclick=()=>setMode(mode==='shadow'?'original':'shadow');
+window.addEventListener('hashchange',route);
+route();
+async function loadRemote(){
+  const urls=[
+    'https://raw.githubusercontent.com/yangshibing1993-tech/stock-track-dashboard-data/main/data.json',
+    'https://raw.githubusercontent.com/yangshibing1993-tech/stock-track-dashboard-data/master/data.json',
+    './data.json'];
+  for(const url of urls){
+    try{
+      const response=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
+      if(!response.ok)continue;
+      const json=await response.json();
+      const v3=json.v3||(json.original&&json.shadow?json:null);
+      if(v3&&v3.original&&v3.shadow&&Array.isArray(v3.original.groups)&&Array.isArray(v3.shadow.groups)){
+        DATA.original=v3.original;
+        DATA.shadow=v3.shadow;
+        setMode(mode);
+        return;
+      }
+    }catch(e){}
+  }
+}
+loadRemote();
+})();
+</script>
+</body>
+</html>
