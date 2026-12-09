@@ -33,13 +33,19 @@ a{color:inherit;text-decoration:none}
 .dir{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);
   border-radius:999px;padding:4px 9px}
 .mode-toggle{font:600 12px/1 var(--sans);color:var(--paper);background:var(--ink);
-  border:1px solid var(--ink);border-radius:7px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+  border:1px solid var(--ink);border-radius:7px;padding:9px 13px;min-height:44px;cursor:pointer;white-space:nowrap}
+.refresh-btn{font:600 12px/1 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--hair);
+  border-radius:7px;padding:0 14px;min-height:44px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center}
+.refresh-btn:hover{border-color:var(--ink);color:var(--accent)}
+.refresh-btn:disabled{color:var(--ink3);cursor:progress}
 .mode-toggle:hover{background:var(--accent);border-color:var(--accent)}
 .mode-notice{display:none;margin:0;padding:12px 16px;border:1px dashed var(--accent);
   border-radius:8px;color:var(--accent);background:var(--accent-soft);font-size:13px}
 body.shadow .mode-notice{display:block}
 nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a{font-size:13px;color:var(--ink2);padding:5px 11px;border-radius:6px;white-space:nowrap}
+nav a{font-size:13px;color:var(--ink2);padding:5px 11px;border-radius:6px;white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px}
 nav a:hover{background:var(--accent-soft)}
 nav a.on{background:var(--ink);color:var(--paper)}
 .stamp{margin-left:auto;font:11.5px/1.6 var(--mono);color:var(--ink3)}
@@ -53,6 +59,7 @@ nav a.on{background:var(--ink);color:var(--paper)}
 .empty{color:var(--ink3);font-size:14px;padding:18px 0;text-align:center}
 
 /* CD 筛选 */
+.cd{overflow-x:auto}
 .cd h1,.cd h2{font-family:var(--serif);font-size:17px;margin:20px 0 8px}
 .cd h3{font-size:15px;margin:16px 0 6px}
 .cd p{margin:8px 0;font-size:14px;color:var(--ink2)}
@@ -84,7 +91,7 @@ nav a.on{background:var(--ink);color:var(--paper)}
 /* 权益走势 */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chipbtn{font:13px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--hair);
-  border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:44px}
 .chipbtn .sw{width:9px;height:9px;border-radius:50%;background:var(--hair)}
 .chipbtn.on{color:var(--ink);border-color:var(--ink)}
 .chipbtn.on .sw{background:var(--c)}
@@ -93,7 +100,8 @@ nav a.on{background:var(--ink);color:var(--paper)}
 svg text{font-family:var(--mono)}
 
 /* 持仓与盈亏表 */
-details.det summary{cursor:pointer;list-style:none;font-size:14px;color:var(--ink2)}
+details.det summary{cursor:pointer;list-style:none;font-size:14px;color:var(--ink2);
+  min-height:44px;display:flex;align-items:center}
 details.det summary::-webkit-details-marker{display:none}
 .chev{display:inline-block;transition:transform .15s;margin-right:6px;color:var(--ink3)}
 details[open] .chev{transform:rotate(90deg)}
@@ -117,16 +125,61 @@ details[open] .chev{transform:rotate(90deg)}
 .act p{margin:5px 0 0;font-size:13.5px;color:var(--ink2)}
 .sub-h{font-family:var(--serif);font-size:16px;font-weight:700;margin:20px 0 4px;color:var(--ink)}
 
+/* 组合摘要 + 持仓明细（详情页） */
+.psum{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);border-radius:8px;
+  overflow:hidden;background:var(--paper);margin-bottom:10px}
+.psum .pi{padding:14px 18px;border-right:1px solid var(--hair)}
+.psum .pi:last-child{border-right:0}
+.psum .pi .k{font-size:12px;color:var(--ink3)}
+.psum .pi .v{font-family:var(--mono);font-size:21px;font-weight:600;margin-top:5px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.psum .pi .v .u{font:400 12px/1 var(--sans);color:var(--ink3);margin-left:5px}
+.psum-note{font-size:12px;color:var(--ink3);margin:0 0 16px}
+.tflag{display:inline-block;font:600 11.5px/1.4 var(--sans);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.tflag.tp{background:var(--flag-up-bg);color:var(--up)}
+.tflag.sl{background:var(--flag-down-bg);color:var(--down)}
+.tflag.near{background:var(--accent-soft);color:var(--accent)}
+.tflag.none{color:var(--ink3);border:1px solid var(--hair)}
+.sub-src{font-size:12px;color:var(--ink3)}
+
+/* 双栏：操作计划 + 收盘复盘 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin-top:22px}
+.duo .card{margin-top:0}
+.psum.p2{grid-template-columns:1fr 1fr}
+.psum.p2 .pi{border-bottom:1px solid var(--hair)}
+.psum.p2 .pi:nth-child(2n){border-right:0}
+.psum.p2 .pi:nth-last-child(-n+2){border-bottom:0}
+
+/* 复盘条目 */
+.rv{padding:11px 0;border-bottom:1px solid var(--hair)}
+.rv:last-child{border-bottom:0}
+.rv .rv-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.rv p{margin:5px 0 0;font-size:13px;color:var(--ink2)}
+
 /* 历史战绩 */
 .htools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .htabs{display:flex;gap:4px}
 .htab{font:13px/1 var(--sans);padding:8px 16px;border-radius:6px;border:1px solid transparent;
-  background:none;color:var(--ink2);cursor:pointer}
+  background:none;color:var(--ink2);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .htab.on{background:var(--ink);color:var(--paper)}
 select.msel{font:13px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--hair);
-  border-radius:6px;padding:8px 12px}
+  border-radius:6px;padding:8px 12px;min-height:44px}
 .hsum{font-size:13px;color:var(--ink2);margin:6px 0 12px}
+/* 开仓计划历史：按信号日切换，可回看任意一天的计划与结局 */
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.ptab{font:13px/1 var(--sans);color:var(--ink2);background:var(--paper);border:1px solid var(--hair);
+  border-radius:999px;padding:0 15px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+.ptab.on{border-color:var(--accent);color:var(--accent);font-weight:600;background:var(--accent-soft)}
+.pmeta{font-size:12.5px;color:var(--ink3);margin:8px 0 12px}
+.badge{display:inline-block;font-size:11px;line-height:1.8;padding:0 9px;border-radius:999px;
+  border:1px solid var(--hair);color:var(--ink3);margin-left:8px;vertical-align:1px}
+.badge.fill{border-color:var(--accent);color:var(--accent)}
+.badge.void{border-style:dashed}
 .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink3);line-height:1.9}
+.live-badge{display:inline-flex;align-items:center;min-height:26px;padding:3px 10px;border-radius:13px;
+  font:600 12px/1 var(--sans);color:var(--ink3);background:var(--hair);white-space:nowrap}
+.live-badge[data-mode="live"]{color:var(--up);background:var(--flag-up-bg)}
+.live-badge[data-mode="reconnecting"]{color:var(--accent);background:var(--accent-soft)}
 
 @media (max-width:860px){
   .quick{grid-template-columns:1fr}
@@ -136,14 +189,22 @@ select.msel{font:13px var(--sans);color:var(--ink);background:var(--paper);borde
   .dhead h1{font-size:26px}
   .dhero .big{font-size:40px}
   .tbl-wrap{overflow-x:auto}
+  .duo{grid-template-columns:1fr;gap:18px}
+  .psum{grid-template-columns:1fr 1fr}
+  .psum .pi{border-bottom:1px solid var(--hair)}
+  .psum .pi:nth-child(2n){border-right:0}
+  .psum .pi:nth-last-child(-n+2){border-bottom:0}
 }
 </style>
+<script src="live-feed.js"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <button class="mode-toggle" id="modeToggle" type="button" aria-pressed="false">切换影子版</button>
+  <button class="refresh-btn" id="refreshBtn" type="button" title="立即拉取最新看板数据">刷新</button>
   <div class="brand"><b>模拟盘看板</b> <span class="dir" id="modeTag">v3 原版</span></div>
   <nav id="nav"></nav>
+  <span class="live-badge" id="liveBadge">连接中…</span>
   <span class="stamp" id="stamp"></span>
 </div></header>
 <main class="wrap">
@@ -154,6 +215,20 @@ select.msel{font:13px var(--sans);color:var(--ink);background:var(--paper);borde
 <script>
 (function(){
 const DATA = window.PROTO_V3;
+/* ---------- 数据源：改地址只改这里（下一轮换成服务器推送接口时也只动这里） ---------- */
+/* REMOTE_BASE 留空 = 同源相对路径（页面与数据在同一台服务器）；
+   换回公网数据仓时只改这一处，例如：
+   'https://raw.githubusercontent.com/yangshibing1993-tech/stock-track-dashboard-data/main' */
+const REMOTE_BASE='';
+const DATA_SOURCE={
+  url:REMOTE_BASE+'/data.json',
+  fallbacks:[REMOTE_BASE+'/api/data','./data.json'],
+  refreshMs:300000,
+  timeoutMs:9000
+};
+/* ---------- 实时行情源：与 build_dashboard.py 同源，浏览器直连，只刷价格 ---------- */
+const QUOTE_SOURCE='https://qt.gtimg.cn/q=';
+const QUOTE_REFRESH_MS=60000;
 let mode = 'original', D = DATA.original, GS = D.groups;
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -164,6 +239,23 @@ const moneyS = v=>(v>0?'+':v<0?'-':'')+money(Math.abs(v));
 const price = v=>v==null?'—':Number(v).toFixed(2);
 const pct = v=>v==null?'—':(v>0?'+':v<0?'-':'')+(Math.abs(v)*100).toFixed(2)+'%';
 const d8 = s=>{s=String(s||'');return s.length===8?s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8):(s||'—');};
+const pad2 = n=>String(n).padStart(2,'0');
+const ymd = s=>{s=String(s||'').trim();
+  if(/^\d{8}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  return '';};
+const dayTs = s=>{const d=ymd(s);if(!d)return null;const p=d.split('-').map(Number);
+  const t=new Date(p[0],p[1]-1,p[2]).getTime();return isNaN(t)?null:t;};
+const shiftDay = (s,n)=>{const b=dayTs(s);if(b==null)return '';
+  const d=new Date(b+n*86400000);
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());};
+const mdLabel = s=>ymd(s).slice(5);
+/* 相对日期口径（全站统一）：今日 / 昨日 / 明日 / MM-DD */
+const relDay = s=>{const b=dayTs(s);if(b==null)return{rel:'',abs:'',days:null};
+  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const days=Math.round((t0-b)/86400000);
+  return{rel:days===0?'今日':days===1?'昨日':days===-1?'明日':mdLabel(s),abs:ymd(s),days};};
+const relPhrase = (rel,tail)=>!rel?tail:(/^\d/.test(rel)?rel+' '+tail:rel+tail);
 const cls = v=>v>0?'up':v<0?'down':'flat';
 const REASON_MAP = {'tp止盈':'止盈卖出（TP = Take Profit，触及止盈线）','sl止损':'止损卖出（SL = Stop Loss，跌破止损线）'};
 const reasonText = r=>REASON_MAP[r]||r;
@@ -176,6 +268,58 @@ function colorize(){
   GS.forEach((g,i)=>g._color=colors[i%colors.length]);
 }
 colorize();
+
+/* ---------- 实时行情：直连腾讯行情，刷新持仓现价/市值/浮动盈亏/纪律状态 ---------- */
+let quoteTime=null, quoteOK=false;
+const quoteKey = code=>{const s=String(code||'');const i=s.indexOf('.');const num=i>=0?s.slice(0,i):s;const mkt=i>=0?s.slice(i+1):'SH';return mkt.toLowerCase()+num;};
+async function fetchLiveQuotes(codes){
+  if(!codes.length)return {};
+  try{
+    const res=await fetch(QUOTE_SOURCE+codes.map(quoteKey).join(','),{cache:'no-store'});
+    if(!res.ok)return {};
+    const buf=await res.arrayBuffer();
+    let text;
+    try{text=new TextDecoder('gbk').decode(buf);}catch(e){text=new TextDecoder('utf-8').decode(buf);}
+    const out={};const re=/v_([a-z]{2}\d{6})="([^"]*)"/g;let m;
+    while((m=re.exec(text))){
+      const f=m[2].split('~');
+      if(f.length<35)continue;
+      const px=parseFloat(f[3]);
+      if(!px)continue;
+      out[m[1]]={price:px,prev:parseFloat(f[4]),chg:parseFloat(f[32]),time:f[30]||''};
+    }
+    return out;
+  }catch(e){return {};}
+}
+/* 把实时价写回持仓，并重算市值/浮动盈亏/收益率 */
+function applyLiveQuotes(quotes){
+  let changed=false,t='';
+  GS.forEach(g=>(g.positions||[]).forEach(p=>{
+    const q=quotes[quoteKey(p.code)];
+    if(!q)return;
+    if(q.time)t=q.time;
+    const d=(q.time||'').slice(0,8);
+    if(p.price===q.price&&(!d||p.price_date===d))return;
+    p.price=q.price;
+    if(d)p.price_date=d;
+    p.quote_time=q.time;
+    p.unreal=Math.round(p.qty*(q.price-p.entry_price)*100)/100;
+    p.ret=p.entry_price?q.price/p.entry_price-1:0;
+    changed=true;
+  }));
+  return {changed:changed,time:t};
+}
+async function refreshQuotes(){
+  const codes=[...new Set(GS.flatMap(g=>(g.positions||[]).map(p=>p.code)).filter(Boolean))];
+  const quotes=await fetchLiveQuotes(codes);
+  const r=applyLiveQuotes(quotes);
+  quoteOK=Object.keys(quotes).length>0;
+  if(r.time)quoteTime=r.time;
+  updateStamp();
+  return r;
+}
+/* 行情时间标记：写在卡片副标与顶部时间戳上 */
+const liveMark = ()=>(quoteOK&&quoteTime)?('实时行情 '+quoteTime.slice(8,10)+':'+quoteTime.slice(10,12)+':'+quoteTime.slice(12,14)):'';
 
 /* ---------- 通用 SVG 折线图 ---------- */
 function lineChart(series, opts){
@@ -210,33 +354,41 @@ function lineChart(series, opts){
 }
 
 /* ---------- 导航与路由 ---------- */
+let lastUpdate=null;
+function updateStamp(){
+  const g=relDay(D.generated_at);
+  const t=lastUpdate?('更新于 '+lastUpdate.toTimeString().slice(0,8)):'等待远端数据';
+  const q=(quoteOK&&quoteTime)?('行情 '+quoteTime.slice(8,10)+':'+quoteTime.slice(10,12)+':'+quoteTime.slice(12,14)):'';
+  $('#stamp').textContent='数据记账日 '+d8(D.generated_at)+(g.rel?'（'+g.rel+'）':'')+' · '+t+(q?' · '+q:'');
+}
+function stamp(){updateStamp();}
 function nav(){
   const h=location.hash||'#/';
   $('#nav').innerHTML=`<a href="#/" class="${h==='#/'?'on':''}">主页</a>`+
     GS.map(g=>`<a href="#/g/${g.id}" class="${h==='#/g/'+g.id?'on':''}">${esc(g.name)}</a>`).join('');
-  $('#stamp').textContent='数据记账日 '+d8(D.generated_at);
+  stamp();
 }
 function route(){
   nav();
   const h=location.hash||'#/';
   const m=h.match(/^#\/g\/(.+)$/);
-  if(m){const g=GS.find(x=>x.id===m[1]); if(g)return detail(g);}
-  home();
+  if(m){const g=GS.find(x=>x.id===m[1]); if(g)return detail(g,false);}
+  home(false);
   window.scrollTo(0,0);
 }
 
 /* ---------- 主页 ---------- */
 let sel=new Set(GS.map(g=>g.id));
-function home(){
+function home(keepUi){
   const all=GS.flatMap(g=>g.positions.map(p=>({...p,_g:g})));
   const win=all.filter(p=>p.unreal>0), lose=all.filter(p=>p.unreal<=0);
   $('#app').innerHTML=`
   <section class="card"><div class="card-h"><h2>${esc(D.cd_screen.title)}</h2>
-    <span class="hint">当日收盘后 CD 筛选结果 · 原文照搬</span></div>
+    <span class="hint">${relPhrase(relDay(D.cd_screen.date).rel,'收盘后')} CD 筛选结果 · 原文照搬</span></div>
     <div class="cd">${D.cd_screen.html}</div></section>
 
   <section class="card"><div class="card-h"><h2>持仓速览</h2>
-    <span class="hint">全部子账户 · 按收盘浮动盈亏分左右两栏</span><span class="unit">金额单位：元</span></div>
+    <span class="hint">全部子账户 · 按实时浮动盈亏分左右两栏${liveMark()?' · '+liveMark():''}</span><span class="unit">金额单位：元</span></div>
     <div class="quick">
       <div><div class="qcol-h"><span class="up">浮盈</span><span class="cnt">${win.length} 只</span></div>
         ${win.length?win.map(qcard).join(''):'<div class="empty">暂无浮盈持仓</div>'}</div>
@@ -250,7 +402,7 @@ function home(){
     <div id="eqchart"></div>
     <div class="legend-note">净值来自各盘记账日权益序列；上线仅数日，曲线随交易日增加。</div></section>
 
-  <section class="card"><div class="card-h"><h2>持仓与盈亏</h2><span class="hint">默认收起，点开看个股明细</span></div>
+  <section class="card"><div class="card-h"><h2>持仓与盈亏</h2><span class="hint">默认收起，点开看个股明细${liveMark()?' · '+liveMark():''}</span></div>
     <details class="det"><summary><span class="chev">▶</span>持仓明细 · ${all.length} 只</summary>
     <div class="tbl-wrap"><table class="tbl"><thead><tr>
       <th class="l">标的</th><th class="l">归属账户</th><th>数量</th><th>成本价</th><th>现价</th>
@@ -272,7 +424,7 @@ function home(){
 
   <p class="foot">V3 样板 · ${mode==='shadow'?'焚诀影子 V0：15 分钟止损确认。反色仅用于区分数据模式。':'V2 原版数据与布局。'} 模拟盘，非真实交易，不构成投资建议。</p>`;
   renderChips(); renderEq();
-  initHistory(GS.flatMap(g=>g.history.map(t=>({...t,_g:g}))), D.generated_at, true);
+  initHistory(GS.flatMap(g=>g.history.map(t=>({...t,_g:g}))), D.generated_at, true, keepUi);
 }
 function qcard(p){
   let flag='';
@@ -316,7 +468,106 @@ function disposition(p){
   if(p.sl_line)bits.push(`距止损 ${((p.price-p.sl_line)/p.price*100).toFixed(2)}%（${price(p.sl_line)}）`);
   return {action:'继续持有',reason:`现价 ${price(p.price)}，${bits.join('；')||'未设线位'}，未触发任何纪律条件。`,hot:false};
 }
-function detail(g){
+/* 持仓明细表：详情页 */
+function positionsTable(g){
+  if(!g.positions.length){
+    return '<div class="empty">空仓：当前无持仓明细，无止盈止损线位。</div>';
+  }
+  const rows=g.positions.map(p=>{
+    let st;
+    if(p.tp_line&&p.price>=p.tp_line) st={c:'tp',t:'触及止盈'};
+    else if(p.sl_line&&p.price<=p.sl_line) st={c:'sl',t:'触及止损'};
+    else{
+      const bits=[];
+      if(p.tp_line)bits.push('距止盈 '+((p.tp_line-p.price)/p.price*100).toFixed(2)+'%');
+      if(p.sl_line)bits.push('距止损 '+((p.price-p.sl_line)/p.price*100).toFixed(2)+'%');
+      st={c:bits.length?'near':'none',t:bits.length?bits.join(' · '):'未设线位'};
+    }
+    return `<tr>
+      <td class="l">${esc(p.name)} <span class="muted">${esc(p.code)}</span></td>
+      <td class="l">${esc(p.slice||'—')}<span class="sub-src">${p.slice_label?' · '+esc(p.slice_label):''}</span></td>
+      <td>${p.qty}</td><td>${price(p.entry_price)}</td><td>${price(p.price)}</td>
+      <td>${money(p.qty*p.price)}</td>
+      <td class="${cls(p.unreal)}">${moneyS(p.unreal)}</td>
+      <td class="${cls(p.ret)}">${pct(p.ret)}</td>
+      <td>${p.tp_line?price(p.tp_line):'—'}</td>
+      <td>${p.sl_line?price(p.sl_line):'—'}</td>
+      <td class="l"><span class="tflag ${st.c}">${esc(st.t)}</span></td>
+    </tr>`;
+  }).join('');
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr>
+    <th class="l">标的</th><th class="l">来源子账户</th><th>数量</th><th>成本价</th><th>现价</th>
+    <th>市值(元)</th><th>浮动盈亏(元)</th><th>收益率</th><th>止盈价</th><th>止损价</th><th class="l">纪律状态</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+/* 收盘复盘：收盘定格的当日结果 + 实时滚动的当日操作与持仓状态 */
+const MARKET_CLOSE_MIN=15*60;                 // A 股收盘 15:00（浏览器本地时间）
+function marketClosed(){
+  const n=new Date();
+  return n.getHours()*60+n.getMinutes()>=MARKET_CLOSE_MIN;
+}
+/* 操作性质：按信号建仓 / 盘中临时加仓 / 止盈执行 / 止损执行 / 调仓卖出 */
+function tradeKind(t){
+  const r=String(t.reason||''),act=String(t.action||'');
+  const raw=String(t.entry_type||t.signal_type||t.kind||'');
+  if(/加仓|补仓|临时|盘中/.test(raw+r+act))return{key:'add',tag:'盘中临时加仓',c:'none'};
+  if(/信号|建仓/.test(raw))return{key:'signal',tag:'按信号建仓',c:'near'};
+  if(act.indexOf('买')>=0||act.indexOf('建仓')>=0)return{key:'signal',tag:'按信号建仓',c:'near'};
+  if(/止盈/.test(raw+r)||/^tp/i.test(r))return{key:'tp',tag:'止盈执行',c:'tp'};
+  if(/止损/.test(raw+r)||/^sl/i.test(r))return{key:'sl',tag:'止损执行',c:'sl'};
+  return{key:'other',tag:'调仓卖出',c:'none'};
+}
+function reviewCard(g,rec){
+  const trades=g.today_trades||[];
+  const done=trades.filter(t=>t.pnl!=null);
+  const realized=done.reduce((a,t)=>a+(t.pnl||0),0);
+  const wins=done.filter(t=>t.pnl>0).length;
+  const winRate=done.length?(wins/done.length*100):null;
+  const hist=g.equity_history||[];
+  const last=hist.length?hist[hist.length-1]:null;
+  const prev=hist.length>1?hist[hist.length-2]:null;
+  const delta=(last&&prev)?last.equity-prev.equity:null;
+  const floating=g.positions.reduce((a,x)=>a+(x.unreal||0),0);
+  const hitTp=g.positions.filter(p=>p.tp_line&&p.price>=p.tp_line);
+  const hitSl=g.positions.filter(p=>p.sl_line&&p.price<=p.sl_line);
+  /* 复盘是收盘后的产物：记录日不是今天 → 本日复盘尚未生成，卡片留白 */
+  if(rec.days!==0){
+    const why=rec.days==null?'暂无记账日，今日复盘待生成'
+      :rec.days===1?'今日复盘待收盘后生成（上一交易日的复盘已随日结归档）'
+      :'数据滞后：最近记账日 '+(rec.abs||'—')+'，今日复盘待生成';
+    return `<section class="card"><div class="card-h"><h2>今日操作复盘</h2>
+      <span class="hint">收盘后记账生成</span></div>
+      <div class="empty">${esc(why)}</div></section>`;
+  }
+  const settled=marketClosed();                // 收盘定格：当日权益变动 / 当日胜率
+  const kinds=trades.map(t=>({t,k:tradeKind(t)}));
+  const tally={signal:0,add:0,tp:0,sl:0,other:0};
+  kinds.forEach(x=>tally[x.k.key]++);
+  const rows=kinds.map(({t,k})=>`
+    <div class="rv"><div class="rv-t"><span class="tflag ${k.c}">${k.tag}</span>
+      <span>${esc(t.action||'')} · ${esc(t.name||'')}</span>
+      <span class="muted num" style="font-size:12px">${esc(t.code||'')}</span></div>
+      <p>${esc(t.slice||'—')} 子账户 · ${t.qty} 股 @ ${price(t.price)} 元${t.pnl!=null?` · 盈亏 <b class="${cls(t.pnl)}">${moneyS(t.pnl)} 元</b>`:''}</p>
+      ${t.reason?`<p class="muted">原因：${esc(reasonText(t.reason))}</p>`:''}</div>`).join('');
+  const hitList=[...hitTp.map(p=>({p,tag:'触及止盈',c:'tp'})),...hitSl.map(p=>({p,tag:'触及止损',c:'sl'}))];
+  return `<section class="card"><div class="card-h"><h2>今日操作复盘</h2>
+    <span class="hint">复盘日 ${rec.abs||'—'} · 权益/胜率收盘定格，操作与持仓实时更新</span><span class="unit">金额单位：万元</span></div>
+    <div class="psum p2">
+      <div class="pi"><div class="k">当日权益变动</div><div class="v ${settled&&delta!=null?cls(delta):'flat'}">${settled?(delta==null?'—':wanS(delta)+'<span class="u">万</span>'):'待收盘'}</div></div>
+      <div class="pi"><div class="k">当日胜率</div><div class="v">${settled?(winRate==null?'—':winRate.toFixed(0)+'<span class="u">%</span>'):'待收盘'}</div></div>
+      <div class="pi"><div class="k">当日已实现盈亏</div><div class="v ${cls(realized)}">${wanS(realized)}<span class="u">万</span></div></div>
+      <div class="pi"><div class="k">今日操作</div><div class="v">${trades.length}<span class="u">笔</span></div></div>
+    </div>
+    <h3 class="sub-h">一、当日操作（实时更新）</h3>
+    ${trades.length?`<p class="psum-note">按信号建仓 ${tally.signal} 笔 · 盘中临时加仓 ${tally.add} 笔 · 止盈 ${tally.tp} 笔 · 止损 ${tally.sl} 笔 · 调仓卖出 ${tally.other} 笔</p>`:''}
+    ${rows||'<div class="empty">当日开盘后暂无操作</div>'}
+    <h3 class="sub-h">二、持仓状态（实时更新）</h3>
+    <div class="rv"><p>当前持仓 ${g.positions.length} 只 · 浮动盈亏 <b class="${cls(floating)}">${moneyS(floating)} 元</b> · 触达止盈 ${hitTp.length} 只 / 触达止损 ${hitSl.length} 只</p>
+    ${hitList.length?hitList.map(h=>`<p class="muted"><span class="tflag ${h.c}">${h.tag}</span> ${esc(h.p.name)} <span class="num">${esc(h.p.code)}</span> · 现价 ${price(h.p.price)}</p>`).join('')
+      :'<p class="muted">无持仓触及止盈或止损线</p>'}</div>
+  </section>`;
+}
+function detail(g,keepUi){
   if(g.available===false){
     $('#app').innerHTML=`<section class="card"><div class="card-h"><h2>${esc(g.name)}</h2></div>
       <div class="empty">影子账户尚未初始化，等待首次记账。</div></section>
@@ -325,6 +576,18 @@ function detail(g){
   }
   const eq=equity(g), p=pnl(g), ret=p/g.init;
   const hist=g.equity_history;
+  const rec=relDay(g.today_date);                 // 记录日
+  // 计划执行日以台账里的待执行计划为准（台账是唯一事实源）；台账里没有待执行
+  // 计划时退回"记录日 + 1"，保持老账户的原有口径。
+  const planExec=g.plan_exec_date||shiftDay(g.today_date,1);
+  const plan=relDay(planExec);
+  const recTitle=rec.rel?rec.rel+'操作记录':'操作记录';
+  /* 计划标题只认「执行日相对今天」：今天→今日操作计划、明天→明日操作计划；
+     执行日已过就不再拿过期日期当标题，标题降级为「操作计划」。 */
+  const planExpired=plan.days!=null&&plan.days>0;   // relDay 的 days=今天-目标日，>0 即执行日已过
+  const planTitle=planExpired?'操作计划':(plan.rel?plan.rel+'操作计划':'操作计划');
+  const mv=g.positions.reduce((a,x)=>a+x.qty*x.price,0);
+  const ratio=eq?mv/eq:0;
   $('#app').innerHTML=`
   <div class="dhead"><p class="eyebrow">${esc(g.name)} · 详情</p>
     <h1>${esc(g.tagline)}</h1>
@@ -340,29 +603,40 @@ function detail(g){
     <span class="hint">${hist.length} 个记账日</span><span class="unit">单位：万元</span></div>
     ${lineChart([{color:g._color,data:hist}])}</section>
 
-  <section class="card"><div class="card-h"><h2>当日操作记录</h2>
-    <span class="hint">${d8(g.today_date)} · 报告生成当天实际执行的动作</span></div>
+  <section class="card"><div class="card-h"><h2>持仓明细</h2>
+    <span class="hint">${g.positions.length?`${g.positions.length} 只 · 含来源子账户与纪律线位`:'当前空仓'}${liveMark()?' · '+liveMark():''}</span>
+    <span class="unit">金额单位：元</span></div>
+    <div class="psum">
+      <div class="pi"><div class="k">账户权益</div><div class="v">${wan(eq)}<span class="u">万</span></div></div>
+      <div class="pi"><div class="k">现金余额</div><div class="v">${wan(g.cash)}<span class="u">万</span></div></div>
+      <div class="pi"><div class="k">可用资金</div><div class="v">${wan(g.cash)}<span class="u">万</span></div></div>
+      <div class="pi"><div class="k">仓位占比</div><div class="v">${(ratio*100).toFixed(1)}<span class="u">%</span></div></div>
+    </div>
+    <p class="psum-note">可用资金 = 现金余额（当前数据口径无冻结占用）· 仓位占比 = 持仓市值 ÷ 账户权益</p>
+    ${positionsTable(g)}</section>
+
+  <section class="card"><div class="card-h"><h2>${recTitle}</h2>
+    <span class="hint">记录日 ${rec.abs||'—'} · 报告生成当天实际执行的动作</span></div>
     ${g.today_trades.length?g.today_trades.map(t=>`
       <div class="act"><div class="t">${esc(t.action)} · ${esc(t.name)} <span class="muted num" style="font-size:12px">${esc(t.code)}</span></div>
       <p>${t.slice} 子账户 · ${t.qty} 股 @ ${price(t.price)} 元
       ${t.pnl!=null?` · 盈亏 <b class="${cls(t.pnl)}">${moneyS(t.pnl)} 元</b>`:''}</p>
       ${t.reason?`<p>原因：${esc(reasonText(t.reason))}</p>`:''}</div>`).join('')
-    :'<div class="empty">当日无操作</div>'}</section>
+    :`<div class="empty">${relPhrase(rec.rel,'无操作记录')}</div>`}</section>
 
-  <section class="card"><div class="card-h"><h2>明日操作计划</h2>
-    <span class="hint">新开仓 + 现有持仓的次日处置，均附原因</span></div>
-    <h3 class="sub-h">一、次日持仓处置</h3>
+  <div class="duo">
+  <section class="card"><div class="card-h"><h2>${planTitle}</h2>
+    <span class="hint">${planExpired?`计划日 ${plan.abs||'—'} 已过 · 仅保留当前持仓处置`:`执行日 ${plan.abs||'—'} · 新开仓 + 现有持仓处置，均附原因`}</span></div>
+    <h3 class="sub-h">一、现有持仓处置</h3>
     ${g.positions.length?g.positions.map(p=>{const d=disposition(p);return `
       <div class="act"><div class="t">${d.hot?'<span class="up">':'<span>'}${d.action}</span> · ${esc(p.name)}
         <span class="muted num" style="font-size:12px">${esc(p.code)}</span></div>
       <p>${esc(d.reason)}</p></div>`;}).join('')
     :'<div class="empty">当前无持仓，无处置事项</div>'}
-    <h3 class="sub-h">二、新开仓计划（T+1 开盘执行）</h3>
-    ${g.tomorrow_buys.length?g.tomorrow_buys.map((b,i)=>`
-      <div class="act"><div class="t">${i+1}. ${esc(b.name)} <span class="muted num" style="font-size:12px">${esc(b.code)}</span></div>
-      <p>${esc(b.slice)} 子账户 · ${esc(b.sector)}</p>
-      <p>原因：${esc(b.reason)}</p></div>`).join('')
-    :'<div class="empty">明日无新开仓计划</div>'}</section>
+    <h3 class="sub-h">二、新开仓计划（可按日期回看）</h3>
+    <div id="planbox"></div></section>
+  ${reviewCard(g,rec)}
+  </div>
 
   <section class="card"><div class="card-h"><h2>历史战绩</h2>
     <span class="hint">已平仓交易 · 按月归档</span><span class="unit">金额单位：元</span></div>
@@ -370,14 +644,96 @@ function detail(g){
     <div class="hsum" id="hsum"></div><div id="htable"></div></section>
 
   <p class="foot"><a href="#/" style="color:var(--accent)">← 返回主页</a> · 模拟盘，非真实交易，不构成投资建议。</p>`;
-  initHistory(g.history, g.today_date, false);
-  window.scrollTo(0,0);
+  initHistory(g.history, g.today_date, false, keepUi);
+  renderPlanBox(g);
+  if(!keepUi)window.scrollTo(0,0);
 }
 
 /* 历史战绩：范围 + 月份下拉 */
 let hRange='m1', hMonth='';
-function initHistory(trades, refDate, showGroup){
-  hRange='m1';
+/* 开仓计划历史：按信号日分组，可回看任意一天的计划与结局 */
+function planStatusBadge(b){
+  if(b.status==='已成交')return '<span class="badge fill">已成交</span>';
+  if(b.status==='已作废')return '<span class="badge void">已作废</span>';
+  return '<span class="badge wait">待执行</span>';
+}
+function buildPlanGroups(g){
+  const groups=(g.plan_history||[]).map(h=>({
+    date:h.date||'',plan_date:h.plan_date||'',
+    buys:(h.buys||[]).map(b=>({
+      slice:b.slice||'',code:b.code||'',name:b.name||'',sector:b.sector||'',reason:b.reason||'',
+      status:b.status||'待执行',void_reason:b.void_reason||'',fill_date:b.fill_date||'',
+      fill_px:b.fill_px,fill_qty:b.fill_qty}))}));
+  // 计划台账里已经含当日计划时不再重复合成（否则同一批计划会出现两次，
+  // 而且合成组会把"信号日"错标成记账日）。
+  if(groups.length)return groups;
+  if(!(g.tomorrow_buys||[]).length)return groups;
+  groups.push({date:g.today_date||'',plan_date:shiftDay(g.today_date,1),
+    buys:(g.tomorrow_buys||[]).map(b=>({
+      slice:b.slice||'',code:b.code||'',name:b.name||'',sector:b.sector||'',reason:b.reason||'',
+      status:'待执行',void_reason:'',fill_date:'',fill_px:null,fill_qty:null}))});
+  return groups;
+}
+/* 计划组是否已过期（执行日早于今天） */
+function planGroupExpired(pg){
+  const d=dayTs(pg.plan_date||pg.date);
+  if(d==null)return false;
+  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  return Math.round((t0-d)/86400000)>0;
+}
+function renderPlanBox(g){
+  const box=document.querySelector('#planbox');
+  if(!box)return;
+  const groups=buildPlanGroups(g);
+  if(!groups.length){box.innerHTML='<div class="empty">无新开仓计划</div>';return;}
+  /* 默认选中最近一个尚未过期的计划组；全部过期时正文提示"计划日已过"，
+     历史仍可通过上方页签主动回看（回看是显式行为，不算默认展示过期计划）。 */
+  let idx=groups.findIndex(function(pg){return !planGroupExpired(pg);});
+  const autoEmpty=idx<0;
+  if(autoEmpty)idx=0;
+  function draw(userPicked){
+    box.innerHTML='<div class="ptabs" id="ptabs">'+groups.map(function(pg,i){
+      const d=pg.date||pg.plan_date;
+      const rel=relDay(d);
+      const tag=(rel.rel==='今日'||rel.rel==='昨日'||rel.rel==='明日')?rel.rel:'';
+      return '<button class="ptab '+(i===idx?'on':'')+'" data-i="'+i+'">'+esc(mdLabel(d))+
+        (tag?'<span class="muted"> '+esc(tag)+'</span>':'')+
+        (planGroupExpired(pg)?'<span class="muted"> 已过期</span>':'')+
+        '<span class="muted"> '+pg.buys.length+'</span></button>';
+    }).join('')+'</div><p class="pmeta" id="pmeta"></p><div id="pbuys"></div>';
+    const pg=groups[idx];
+    const done=pg.buys.filter(function(b){return b.status==='已成交';}).length;
+    const vo=pg.buys.filter(function(b){return b.status==='已作废';}).length;
+    document.querySelector('#pmeta').innerHTML='信号日 <b>'+esc(ymd(pg.date)||'—')+
+      '</b> · 执行日 '+esc(ymd(pg.plan_date)||'—')+' 开盘 · 共 '+pg.buys.length+' 条'+
+      (done?' · 已成交 '+done:'')+(vo?' · 已作废 '+vo:'');
+    if(autoEmpty&&!userPicked){
+      document.querySelector('#pbuys').innerHTML='<div class="empty">最近计划执行日 '+esc(ymd(pg.plan_date)||'—')+
+        ' 已过，当前无待执行计划；点上方日期可回看历史</div>';
+      document.querySelectorAll('#ptabs button').forEach(function(b){
+        b.onclick=function(){idx=Number(b.dataset.i);draw(true);};
+      });
+      return;
+    }
+    document.querySelector('#pbuys').innerHTML=pg.buys.map(function(b,i){
+      return '<div class="act"><div class="t">'+(i+1)+'. '+esc(b.name)+
+        ' <span class="muted num" style="font-size:12px">'+esc(b.code)+'</span>'+
+        planStatusBadge(b)+'</div>'+
+        '<p>'+esc(b.slice)+' 子账户'+(b.sector?' · '+esc(b.sector):'')+'</p>'+
+        (b.reason?'<p>原因：'+esc(b.reason)+'</p>':'')+
+        (b.status==='已成交'?'<p>成交：'+esc(b.fill_date||'')+' @ '+price(b.fill_px)+
+          ' · '+(b.fill_qty||'—')+' 股</p>':'')+
+        (b.status==='已作废'&&b.void_reason?'<p class="muted">作废原因：'+esc(b.void_reason)+'</p>':'')+
+        '</div>';
+    }).join('');
+    document.querySelectorAll('#ptabs button').forEach(function(b){
+      b.onclick=function(){idx=Number(b.dataset.i);draw(true);};
+    });
+  }
+  draw(false);
+}
+function initHistory(trades, refDate, showGroup, keepUi){
+  if(!keepUi){hRange='m1';hMonth='';}
   function render(){
     const now=new Date(d8(refDate)||Date.now());
     const cutoff=new Date(now);
@@ -438,31 +794,99 @@ function setMode(next){
   sel=new Set(GS.map(g=>g.id));
   if(location.hash&&location.hash!=='#/')location.hash='#/';
   else route();
+  refreshQuotes().then(r=>{if(r.changed)rerender(true);});
 }
 $('#modeToggle').onclick=()=>setMode(mode==='shadow'?'original':'shadow');
+$('#refreshBtn').onclick=()=>refreshDashboard();
 window.addEventListener('hashchange',route);
 route();
-async function loadRemote(){
-  const urls=[
-    'https://raw.githubusercontent.com/yangshibing1993-tech/stock-track-dashboard-data/main/data.json',
-    'https://raw.githubusercontent.com/yangshibing1993-tech/stock-track-dashboard-data/master/data.json',
-    './data.json'];
+/* ---------- 取数唯一入口：定时刷新与手动刷新都走这里 ---------- */
+async function fetchDashboardData(){
+  const urls=[DATA_SOURCE.url].concat(DATA_SOURCE.fallbacks||[]);
   for(const url of urls){
+    let timer=null;
     try{
-      const response=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
+      const ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      if(ctrl)timer=setTimeout(()=>ctrl.abort(),DATA_SOURCE.timeoutMs);
+      const opts={cache:'no-store'};
+      if(ctrl)opts.signal=ctrl.signal;
+      const response=await fetch(url+(url.indexOf('?')>=0?'&':'?')+'t='+Date.now(),opts);
       if(!response.ok)continue;
       const json=await response.json();
       const v3=json.v3||(json.original&&json.shadow?json:null);
       if(v3&&v3.original&&v3.shadow&&Array.isArray(v3.original.groups)&&Array.isArray(v3.shadow.groups)){
-        DATA.original=v3.original;
-        DATA.shadow=v3.shadow;
-        setMode(mode);
-        return;
+        return v3;
       }
     }catch(e){}
+    finally{if(timer)clearTimeout(timer);}
+  }
+  return null;
+}
+/* 重绘当前路由（不跳页；keepUi=true 时保留滚动位置、折叠状态与战绩页签） */
+function rerender(keepUi){
+  const y=window.scrollY;
+  const open=keepUi?[...document.querySelectorAll('details.det')].map(d=>d.open):null;
+  nav();
+  const h=location.hash||'#/';
+  const m=h.match(/^#\/g\/(.+)$/);
+  if(m){const g=GS.find(x=>x.id===m[1]);if(g){detail(g,!!keepUi);restoreUi(keepUi,y,open);return;}}
+  home(!!keepUi);
+  restoreUi(keepUi,y,open);
+}
+function restoreUi(keepUi,y,open){
+  if(!keepUi)return;
+  [...document.querySelectorAll('details.det')].forEach((d,i)=>{if(open[i]!=null)d.open=open[i];});
+  window.scrollTo(0,y);
+}
+/* 统一刷新：初次加载 / 手动点击 / 定时轮询 都调用它 */
+async function refreshDashboard(){
+  const btn=$('#refreshBtn');
+  if(btn){btn.disabled=true;btn.textContent='刷新中…';}
+  const y=window.scrollY;
+  try{
+    const payload=await fetchDashboardData();
+    if(payload){
+      DATA.original=payload.original;
+      DATA.shadow=payload.shadow;
+      lastUpdate=new Date();
+      D=DATA[mode];GS=D.groups;colorize();
+    }
+    const q=await refreshQuotes();
+    if(payload||q.changed){
+      rerender(true);
+      window.scrollTo(0,y);
+    }else{
+      stamp();
+    }
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='刷新';}
   }
 }
-loadRemote();
+$('#refreshBtn').onclick=()=>refreshDashboard();
+setInterval(()=>{if(document.visibilityState==='visible')refreshDashboard();},DATA_SOURCE.refreshMs);
+/* 行情单独按分钟刷新：只改价格，价没变就不重绘 */
+setInterval(()=>{if(document.visibilityState==='visible')refreshQuotes().then(r=>{if(r.changed)rerender(true);});},QUOTE_REFRESH_MS);
+refreshDashboard();
+
+/* ---------- 实时推送接入：SSE 优先，断线自动回退既有轮询 ---------- */
+/* 数据落地：SSE 推来的 v3 对象直接落库并重绘（计划区 / 详情页渲染逻辑未改动） */
+window.LiveFeed.on('data',function(v3){
+  if(!v3||!v3.original||!v3.shadow)return;
+  LiveFeed.lastPayload=v3;
+  DATA.original=v3.original;DATA.shadow=v3.shadow;
+  D=DATA[mode];GS=D.groups;colorize();rerender(true);
+});
+/* 轮询兜底：SSE 在线时 refreshDashboard 直接用推送数据，不发请求（不改其函数体） */
+(function(){
+  var _rd=refreshDashboard;
+  refreshDashboard=function(){
+    if(window.LiveFeed&&window.LiveFeed.isLive()&&window.LiveFeed.lastPayload){
+      window.LiveFeed.applyLast();
+      return Promise.resolve();
+    }
+    return _rd.apply(this,arguments);
+  };
+})();
 })();
 </script>
 </body>
